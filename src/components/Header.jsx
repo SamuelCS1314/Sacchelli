@@ -21,7 +21,7 @@ export default function Header() {
                 <div className="d-flex align-itens-center gap-2">
                     <small className='text-muted'>{user?.nome}</small>
                     <Button variant='outline-danger' size='sm' onClick={handleLogout}>
-                        Logout
+                        Sair
                     </Button>
                 </div>
             </Container>

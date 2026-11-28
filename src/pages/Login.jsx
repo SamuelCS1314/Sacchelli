@@ -25,7 +25,7 @@ export default function Login() {
 
         // Trocar por uma chamada da sua real API
         if (email == "testeadm@gmail.com" && senha == "123456") {
-            login({ email, nome: "Samuel" });
+            login({ email, nome: "Teste" });
             navigate(destino, { replace: true });
         } else {
             setErro("E-mail ou senha invalidos")
