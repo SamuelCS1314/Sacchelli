@@ -1,0 +1,18 @@
+.campo {
+    width: 100%;
+    background-color: transparent;
+    border-color: transparent;
+    border-bottom-color: #003a72;
+    border-radius: 0;
+}
+
+.campo:focus{
+    background-color: transparent;
+    border-color: transparent;
+    border-bottom-color: #003a72;
+    box-shadow : none;
+}
+
+.form-label{
+    margin-top: 12px;
+}
