@@ -1,6 +1,4 @@
 import { Form, Row, Col } from "react-bootstrap"
-import "./style/ParametrosBasicos.css"
-
 
 export default function ParametrosBasicos({ form, onChange }) {
     return (
@@ -26,6 +24,9 @@ export default function ParametrosBasicos({ form, onChange }) {
                         <Form.Group className="mb-3">
                             <Form.Label className="form-label">Matricula</Form.Label>
                             <Form.Control className="campo " name="matricula" value={form.matricula} onChange={onChange} />
+
+                            <Form.Label className="form-label">Telefone</Form.Label>
+                            <Form.Control className="campo" name="telefone" value={form.telefone} onChange={onChange} />
 
                             <Form.Label className="form-label">Departamento</Form.Label>
                             <Form.Select className="campo" name="departamento" value={form.departamento} onChange={onChange}>

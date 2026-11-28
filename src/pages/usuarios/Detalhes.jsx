@@ -7,7 +7,7 @@ export default function Detalhes({ form, onChange }) {
                 <Form.Group className="mb-3">
                     <Form.Label>Nome</Form.Label>
                     <Form.Control name="email" value={form.email} onChange={onChange} />
-                </Form.Group>
+                </Form.Group> 
                 <Form.Group className="mb-3">
                     <Form.Label>Cep</Form.Label>
                     <Form.Control name="telefone"  value={form.telefone} onChange={onChange} /> 
