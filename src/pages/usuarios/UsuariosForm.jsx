@@ -8,9 +8,12 @@ const FORM_INICIAL = {
     nome: "",
     matricula: "",
     email: "",
-    departamento: "",
-    grupoAcesso: "",
     telefone: "",
+    grupoAcesso: "",
+    departamento: "",
+    tipoUser: "",
+    dataInicial: "",
+    dataFinal: "",
     observacoes: "",
 };
 

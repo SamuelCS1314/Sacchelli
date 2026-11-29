@@ -74,9 +74,4 @@ NUMERO\_CARTAO INT
 
 OBSERVAÇÃO (200)
 
-#### 
-
-
-
-#### Dispositivos
-
+#### Dispositivos ####

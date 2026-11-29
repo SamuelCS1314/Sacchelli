@@ -10,7 +10,7 @@
 .campo:focus{
     background-color: transparent;
     border-color: transparent;
-    border-bottom-color: #003a72;
+    border-bottom-color: #0285ff;
     box-shadow : none;
 }
 
@@ -24,7 +24,7 @@
 
 .textarea:focus{
     background-color: transparent;
-    border-color: #003a72;
+    border-color: #0084ff;
     box-shadow : none;
 }
 

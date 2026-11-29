@@ -42,7 +42,11 @@ export default function Detalhes({ form, onChange }) {
                                 rows={4} 
                                 value={form.observacoes} onChange={onChange} 
                                 placeholder="Insira observações sobre o usúarios" /> 
-                            <span  ></span>
+                            <div className="text-end">
+                                <span className="text-muted small">
+                                    `{form.observacoes.length} / 300`
+                                </span>
+                            </div>
                         </Form.Group>
                     </Col>
                 </Row>
