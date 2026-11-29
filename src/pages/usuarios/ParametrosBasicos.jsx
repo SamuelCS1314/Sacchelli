@@ -22,10 +22,10 @@ export default function ParametrosBasicos({ form, onChange }) {
                     {/* Coluna da Direita */}
                     <Col>
                         <Form.Group className="mb-3">
-                            <Form.Label className="form-label">Matricula</Form.Label>
+                            <Form.Label className="form-label">Matricula *</Form.Label>
                             <Form.Control className="campo " name="matricula" value={form.matricula} onChange={onChange} />
 
-                            <Form.Label className="form-label">Telefone</Form.Label>
+                            <Form.Label className="form-label">Telefone *</Form.Label>
                             <Form.Control className="campo" name="telefone" value={form.telefone} onChange={onChange} />
 
                             <Form.Label className="form-label">Departamento</Form.Label>

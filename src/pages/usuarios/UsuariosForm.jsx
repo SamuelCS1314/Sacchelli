@@ -3,7 +3,6 @@ import { Tabs, Tab, Button } from "react-bootstrap"
 import ParametrosBasicos from "./ParametrosBasicos"
 import Detalhes from "./Detalhes"
 import "./style/UsuariosForm.css"
-// import "./style/UsuariosForm.css"
 
 const FORM_INICIAL = {
     nome: "",

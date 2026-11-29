@@ -1,17 +1,51 @@
-import { Form } from "react-bootstrap"
+import { Form, Row, Col } from "react-bootstrap"
+import { useState } from "react"
+import "./style/UsuariosForm.css"
 
 export default function Detalhes({ form, onChange }) {
+    const [ contador, useContador ] = useState("");
+    
+
     return (
         <>
             <Form>
-                <Form.Group className="mb-3">
-                    <Form.Label>Nome</Form.Label>
-                    <Form.Control name="email" value={form.email} onChange={onChange} />
-                </Form.Group> 
-                <Form.Group className="mb-3">
-                    <Form.Label>Cep</Form.Label>
-                    <Form.Control name="telefone"  value={form.telefone} onChange={onChange} /> 
-                </Form.Group> 
+                <Row>
+                    <Col>
+                        <Form.Group>
+                            <Form.Label className="form-label">Tipo de Cadastro</Form.Label>
+                            <Form.Select className="campo" name="TipoUser" value={form.tipoUser} onChange={onChange} />
+                        </Form.Group>
+                    </Col>
+                </Row>
+                <Row>
+                    <Col>
+                        <Form.Group>
+                            <Form.Label className="form-label"> Data Inicial</Form.Label>
+                            <Form.Control className="campo" name="DataInicial" type="date" value={form.dataInicial} onChange={onChange} />
+                        </Form.Group>
+                    </Col>
+                    <Col>
+                        <Form.Group>
+                            <Form.Label className="form-label"> Data Final </Form.Label>
+                            <Form.Control className="campo" name="DataFinal" type="date" value={form.dataFinal} onChange={onChange} />
+                        </Form.Group>
+                    </Col>
+                </Row>
+                <Row>
+                    <Col>
+                        <Form.Group>
+                            <Form.Label classNmae="form-label"> Observações </Form.Label>
+                            <Form.Control 
+                                className="textarea" 
+                                name="observacoes" 
+                                as="textarea" 
+                                rows={4} 
+                                value={form.observacoes} onChange={onChange} 
+                                placeholder="Insira observações sobre o usúarios" /> 
+                            <span  ></span>
+                        </Form.Group>
+                    </Col>
+                </Row>
             </Form>
         </>
     )
