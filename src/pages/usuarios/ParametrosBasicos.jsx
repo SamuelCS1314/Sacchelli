@@ -1,4 +1,4 @@
-import { Form, Row, Col } from "react-bootstrap"
+import { Form, Row, Col } from "react-bootstrap"    
 
 export default function ParametrosBasicos({ form, onChange }) {
     return (

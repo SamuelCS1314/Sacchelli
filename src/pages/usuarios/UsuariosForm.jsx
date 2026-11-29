@@ -47,13 +47,6 @@ export default function Usuarios() {
                     <Detalhes form={form} onChange={handleChange} />
                 </Tab>
             </Tabs>
-            <div className="d-flex gap-2 mt-5" >
-                <Button variant="success" onClick={handleSalvar} > 
-                    Salvar e Concluir
-                </Button>
-
-            </div>
-
         </>
     )
 }

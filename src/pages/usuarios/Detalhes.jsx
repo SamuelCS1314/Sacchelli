@@ -1,11 +1,7 @@
 import { Form, Row, Col } from "react-bootstrap"
-import { useState } from "react"
 import "./style/UsuariosForm.css"
 
-export default function Detalhes({ form, onChange }) {
-    const [ contador, useContador ] = useState("");
-    
-
+export default function Detalhes( form, onChange ) {    
     return (
         <>
             <Form>
@@ -44,7 +40,7 @@ export default function Detalhes({ form, onChange }) {
                                 placeholder="Insira observações sobre o usúarios" /> 
                             <div className="text-end">
                                 <span className="text-muted small">
-                                    `{form.observacoes.length} / 300`
+                                    `{form.observacoes} / 300`
                                 </span>
                             </div>
                         </Form.Group>
