@@ -1,7 +1,7 @@
 import { Form, Row, Col } from "react-bootstrap"
 import "./style/UsuariosForm.css"
 
-export default function Detalhes( form, onChange ) {    
+export default function Detalhes({ form, onChange }) {    
     return (
         <>
             <Form>
@@ -40,7 +40,7 @@ export default function Detalhes( form, onChange ) {
                                 placeholder="Insira observações sobre o usúarios" /> 
                             <div className="text-end">
                                 <span className="text-muted small">
-                                    `{form.observacoes} / 300`
+                                    {form.observacoes} / 300
                                 </span>
                             </div>
                         </Form.Group>

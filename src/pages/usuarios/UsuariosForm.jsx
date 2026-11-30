@@ -17,6 +17,8 @@ const FORM_INICIAL = {
     observacoes: "",
 };
 
+const API_URL = "viacep/ws/07141400/json/"
+
 export default function Usuarios() {
     const [ form, setForm ] = useState(FORM_INICIAL)
 
@@ -33,8 +35,15 @@ export default function Usuarios() {
           return;  
         }
         console.log("Enviado tudo de uma vez:", form);
-        //aqui vai o fetch/axios para a API
-    };
+        fetch(API_URL,{
+            method: 'POST',
+            headers : {
+                'Content-Type' : 'application/json'
+            }
+            })
+            .then(resposta => resposta.json().then(dados => ({ ok: resposta.ok, dados:dados})))
+            console.log(dados)
+        };
 
 
     return (
@@ -47,6 +56,10 @@ export default function Usuarios() {
                     <Detalhes form={form} onChange={handleChange} />
                 </Tab>
             </Tabs>
+
+
+            
+            <Button variant="success" onClick={handleSalvar}> Salvar e Concluir </Button> 
         </>
     )
 }
