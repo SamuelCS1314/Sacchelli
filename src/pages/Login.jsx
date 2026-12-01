@@ -6,7 +6,7 @@ import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import background_login from "../assets/background_login.svg"
 
 export default function Login() {
-    const { user, login } = useAuth();
+    const [ user, login ] = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
