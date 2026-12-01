@@ -40,7 +40,7 @@ export default function Detalhes({ form, onChange }) {
                                 placeholder="Insira observações sobre o usúarios" /> 
                             <div className="text-end">
                                 <span className="text-muted small">
-                                    {form.observacoes} / 300
+                                    {form.observacoes.length} / 300
                                 </span>
                             </div>
                         </Form.Group>

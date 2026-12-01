@@ -3,6 +3,7 @@ import { Tabs, Tab, Button } from "react-bootstrap"
 import ParametrosBasicos from "./ParametrosBasicos"
 import Detalhes from "./Detalhes"
 import "./style/UsuariosForm.css"
+import { useNavigate } from "react-router-dom"
 
 const FORM_INICIAL = {
     nome: "",
@@ -17,7 +18,7 @@ const FORM_INICIAL = {
     observacoes: "",
 };
 
-const API_URL = "viacep/ws/07141400/json/"
+// const API_URL = "localhost:8000/api"
 
 export default function Usuarios() {
     const [ form, setForm ] = useState(FORM_INICIAL)
@@ -29,22 +30,30 @@ export default function Usuarios() {
         setForm((prev) => ({ ...prev, [name]: value}));
     }
 
-    const handleSalvar = () => {
-        if(!form.nome.trim()){
-          alert(`${nome} é obrigatório`)
-          return;  
-        }
-        console.log("Enviado tudo de uma vez:", form);
-        fetch(API_URL,{
-            method: 'POST',
-            headers : {
-                'Content-Type' : 'application/json'
-            }
-            })
-            .then(resposta => resposta.json().then(dados => ({ ok: resposta.ok, dados:dados})))
-            console.log(dados)
-        };
+    const navigate = useNavigate();
+     
+    const handleSalvar = async () => {
+        try {
+            const resp = await fetch ("/api/usuarios", {
+                method: "POST",
+                headers: { "Content-Type" : "application/json"},
+                body: JSON.stringify(form),
+            });
 
+            const dados = await resp.jons();
+
+            if (!resp.ok) {
+                console.error("API recusou: ", dados);
+                alert(dados.erro);
+                return;
+            }
+
+            console.log("Salvo com sucesso:", dados);
+            navigate("/usuarios");
+        } catch (erro){
+            console.log("Falhad de rede")
+       }
+    }
 
     return (
         <>
