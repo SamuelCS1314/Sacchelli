@@ -48,7 +48,7 @@ export default function Usuarios() {
                 body: JSON.stringify(form),
             });
 
-            const dados = await resp.jons();
+            const dados = await resp.json();
 
             if (!resp.ok) {
                 console.error("API recusou: ", dados);
