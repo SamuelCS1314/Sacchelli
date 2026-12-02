@@ -10,7 +10,6 @@ const FORM_INICIAL = {
     matricula: "",
     email: "",
     telefone: "",
-    grupoAcesso: "",
     departamento: "",
     tipoUser: "",
     dataInicial: "",
@@ -26,8 +25,17 @@ export default function Usuarios() {
     // Uma função só serve para todos os campos
     const handleChange = (e) => {
         const { name, value } = e.target;
-        console.log(name , value)
-        setForm((prev) => ({ ...prev, [name]: value}));
+
+        setForm((prev) => {
+            const novo = { ...prev, [name]: value };
+
+            // Data inicial ficou depois da final: zera a final
+            if (name === "dataInicial" && novo.dataFinal && novo.dataFinal < value) {
+                novo.dataFinal = "";
+            }
+
+            return novo;
+        });
     }
 
     const navigate = useNavigate();
