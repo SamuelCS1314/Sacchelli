@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Tabs, Tab, Button } from "react-bootstrap"
 import ParametrosBasicos from "./ParametrosBasicos"
 import Detalhes from "./Detalhes"
-import "./style/UsuariosForm.css"
+import "./style/Campos.css" 
 import { useNavigate } from "react-router-dom"
 
 const FORM_INICIAL = {

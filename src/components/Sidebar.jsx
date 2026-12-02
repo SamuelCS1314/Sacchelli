@@ -3,7 +3,7 @@ import {
     Accordion,
 } from "react-bootstrap";
 import { NavLink } from 'react-router-dom'
-import { PeopleFill, Building } from "react-bootstrap-icons";
+import { PeopleFill, Building, Hdd } from "react-bootstrap-icons";
 import './style/Sidebar.css'
 import logo from "../assets/logo_sacchelli_colorida.svg"
 
@@ -11,7 +11,7 @@ export default function Sidebar() {
     return (
         <aside className="h-100  bg-dark overflow-auto" style={{ width: "15%" }}>
             <div className="text-center mb-3 mt-3">
-                <img src={logo} alt="Logo Empresa" img-fluid style={{width: "90%"}} />
+                <img src={logo} alt="Logo Empresa" img-fluid style={{ width: "90%" }} />
             </div>
             <Accordion flush defaultActiveKey="0">
                 <Accordion.Item eventKey="0">
@@ -28,6 +28,20 @@ export default function Sidebar() {
                     </Accordion.Body>
                 </Accordion.Item>
             </Accordion>
+
+            <Accordion flush defaultActiveKey="0">
+                <Accordion.Item eventKey="0">
+                    <Accordion.Header>Dispositivos</Accordion.Header>
+                    <Accordion.Body className="p-0">
+                        <Nav className="flex-column sidebar-nav">
+                            <Nav.Link as={NavLink} to="/dispositivo" className="d-flex align-items-center gap-2 text-white ps-4">
+                                <Hdd size={18} /> Dispositivos
+                            </Nav.Link>
+                        </Nav>
+                    </Accordion.Body>
+                </Accordion.Item>
+            </Accordion>
+
         </aside >
     );
 }
