@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="77.75" height="38.172" viewBox="0 0 77.75 38.172">
+  <title>icon_sacchelli.svg</title>
+  <g id="Layer_x0020_1">
+    <g>
+      <polygon class="fil1" points="54.457,35.768 77.75,35.768 77.75,2.403 54.457,2.403 57.786,8.167 64.089,19.085 57.786,30.004" fill="#268f32" fill-rule="evenodd"/>
+      <path class="fil2" d="M60.914 19.085 L55.404 28.629 L49.894 38.172 L38.875 38.172 L27.856 38.172 L26.342 35.55 C31.983 32.234 35.77 26.103 35.77 19.086 C35.77 12.07 31.983 5.939 26.342 2.622 L27.856 0 L38.875 0 L49.894 0 L55.404 9.544 L60.914 19.087 Z" fill="#fcb500" fill-rule="evenodd"/>
+      <circle class="fil3" cx="16.683" cy="19.085" r="16.683" fill="#003b74" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>

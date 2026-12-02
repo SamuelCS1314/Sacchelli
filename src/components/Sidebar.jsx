@@ -13,7 +13,7 @@ export default function Sidebar() {
             <div className="text-center mb-3 mt-3">
                 <img src={logo} alt="Logo Empresa" img-fluid style={{width: "90%"}} />
             </div>
-            <Accordion flush defaultActiveKey="1">
+            <Accordion flush defaultActiveKey="0">
                 <Accordion.Item eventKey="0">
                     <Accordion.Header>Usarios</Accordion.Header>
                     <Accordion.Body className="p-0">

@@ -1,0 +1,34 @@
+/* Para os Campos do Forms */
+.campo {
+    width: 100%;
+    background-color: transparent;
+    border-color: transparent;
+    border-bottom-color: #003a72;
+    border-radius: 0;
+}
+
+.campo:focus{
+    background-color: transparent;
+    border-color: transparent;
+    border-bottom-color: #0285ff;
+    box-shadow : none;
+}
+
+/* Formatação para a TextArea do Detalhes */
+.textarea {
+    width: 100%;
+    background-color: transparent;
+    border-color: #003a72;
+    border-radius: 15;
+}
+
+.textarea:focus{
+    background-color: transparent;
+    border-color: #0084ff;
+    box-shadow : none;
+}
+
+/* Label dos Campos do Form */
+.form-label{
+    margin-top: 12px;
+}
