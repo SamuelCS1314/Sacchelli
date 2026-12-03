@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom"
 import { Button } from "react-bootstrap"
 
 export default function Usuarios() {
+      const context = useOutletContext(); 
     return (
         <>
             <div className="d-flex align-itens-center justify-content-between mb-3">
@@ -11,12 +11,11 @@ export default function Usuarios() {
             </div>
 
             <div className="flex-grow-1" >
-                <Outlet />
+                <Outlet context={context}/>
             </div>
 
-            <footer className="d-flex gap-2 mt-5">
+            <footer className="sticky-bottom bg-white d-flex gap-2 mt-5">
                 <Button as={NavLink} to="adicionar" variant="success"> Adicionar </Button>
-
             </footer>
         </>
     )

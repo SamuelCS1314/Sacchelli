@@ -1,6 +1,6 @@
 import { Form, Row, Col } from "react-bootstrap"
 
-export default function ParametrosBasicos({ form, onChange, departamentos }) {
+export default function ParametrosBasicos({ form, onChange, departamentos = [] }) {
     return (
         <>
             <Form>
