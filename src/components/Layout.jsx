@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
-import LogBar from "./LogBar";
+import LogBar from "./Logbar";
 
 export default function Layout() {
     const [logs, setLogs] = useState([]);

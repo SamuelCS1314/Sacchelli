@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom"
+import { NavLink, Outlet, useOutletContext } from "react-router-dom"
 import { Button } from "react-bootstrap"
 
 export default function Usuarios() {
