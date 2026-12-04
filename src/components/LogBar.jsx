@@ -2,7 +2,7 @@ import { Button } from "react-bootstrap"
 
 const LARGURA = "15%";
 
-export default function LogBar({ show, onClose, logs = [] }) {
+export default function Logbar({ show, onClose, logs = [] }) {
     return (
         <section
             className={`bg-white flex-shrink-0 overflow-hidden ${show ? "border-start" : ""}`}
@@ -15,15 +15,13 @@ export default function LogBar({ show, onClose, logs = [] }) {
                 </div>
 
                 <div className="flex-grow-1 overflow-autop-3">
-                    {log.length === 0 ?( 
+                    {logs.length === 0 ?( 
                         <small className="text-muted">Nenhuma log ainda.</small> 
                     ) : (
-                        log.map((log, i) => (
-                            <div key={i} className="border-bottom py-2 small">
+                        logs.map((log, i) => (
                                 {log}
-                            </div>
-                        ))
-                    )}
+                            ))
+                        )}
                 </div>
             </div>
         </section>

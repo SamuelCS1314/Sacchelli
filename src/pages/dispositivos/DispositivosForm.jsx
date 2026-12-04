@@ -65,7 +65,7 @@ export default function DispositivosForm() {
                     </Col>
                 </Row>
 
-                <Button variant="success" onClick={handleSalvar}>Salvar</Button>
+                <Button variant="success" onClick={handleSalvar}>Salvar e Concluir</Button>
             </Form>
         </>
     );

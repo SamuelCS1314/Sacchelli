@@ -22,7 +22,6 @@ const FORM_INICIAL = {
 export default function Usuarios() {
     const [ form, setForm ] = useState(FORM_INICIAL)
     const [ departamentos, setDepartamentos ] = useState([]);
-    const { addLog } = useOutletContext()
 
     // Uma função só serve para todos os campos
     const handleChange = (e) => {
