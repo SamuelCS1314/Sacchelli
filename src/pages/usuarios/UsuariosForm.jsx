@@ -72,7 +72,7 @@ export default function Usuarios() {
             <Tabs defaultActiveKey="basicos" className="mb-3">
                 <Tab eventKey="basicos" title="Parâmetros Básicos"> 
                     <ParametrosBasicos form={form} onChange={handleChange} departamentos={departamentos} />
-               </Tab>
+                   </Tab>
                <Tab eventKey="detalhes" title="Detalhes">  
                     <Detalhes form={form} onChange={handleChange} />
                 </Tab>

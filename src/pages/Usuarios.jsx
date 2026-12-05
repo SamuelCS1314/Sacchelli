@@ -8,6 +8,7 @@ export default function Usuarios() {
             <div className="d-flex align-itens-center justify-content-between mb-3">
                 <h2 className="m-o"> Usuários </h2>
 
+
             </div>
 
             <div className="flex-grow-1" >

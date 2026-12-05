@@ -29,7 +29,7 @@ export default function App() {
 
                             {/* Usuários */}
                             <Route path="usuarios" element={<Usuarios />}>
-                                <Route index element={<UsuariosLista />} />
+                                <Route index element={<UsuariosLista  />} />
                                 <Route path="adicionar" element={<UsuariosForm />} />
                             </Route>
 
