@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Tabs, Tab, Button } from "react-bootstrap"
 import ParametrosBasicos from "./ParametrosBasicos"
 import Detalhes from "./Detalhes"
-import "./style/UsuariosForm.css"
+import "../style/Campos.css" 
 import { useNavigate } from "react-router-dom"
 
 const FORM_INICIAL = {
@@ -21,6 +21,7 @@ const FORM_INICIAL = {
 
 export default function Usuarios() {
     const [ form, setForm ] = useState(FORM_INICIAL)
+    const [ departamentos, setDepartamentos ] = useState([]);
 
     // Uma função só serve para todos os campos
     const handleChange = (e) => {
@@ -48,18 +49,21 @@ export default function Usuarios() {
                 body: JSON.stringify(form),
             });
 
-            const dados = await resp.jons();
+            const dados = await resp.json();
 
             if (!resp.ok) {
                 console.error("API recusou: ", dados);
+                addLog(`Erro ao cadastrar usuário: ${dados.erro}`)
                 alert(dados.erro);
                 return;
             }
 
             console.log("Salvo com sucesso:", dados);
+            addLog(`Usuarios "${form.nome}" cadastrado`)
             navigate("/usuarios");
         } catch (erro){
             console.log("Falhad de rede")
+            addLog("Falha de rede ao salvar usuário")
        }
     }
 
@@ -67,8 +71,8 @@ export default function Usuarios() {
         <>
             <Tabs defaultActiveKey="basicos" className="mb-3">
                 <Tab eventKey="basicos" title="Parâmetros Básicos"> 
-                    <ParametrosBasicos form={form} onChange={handleChange} />
-               </Tab>
+                    <ParametrosBasicos form={form} onChange={handleChange} departamentos={departamentos} />
+                   </Tab>
                <Tab eventKey="detalhes" title="Detalhes">  
                     <Detalhes form={form} onChange={handleChange} />
                 </Tab>

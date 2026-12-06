@@ -1,5 +1,4 @@
 import { Form, Row, Col } from "react-bootstrap"
-import "./style/UsuariosForm.css"
 
 export default function Detalhes({ form, onChange }) {
     const dataInvalida = form.dataInicial && form.dataFinal && form.dataFinal < form.dataInicial;
