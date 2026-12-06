@@ -103,7 +103,6 @@ export default function UsuariosLista() {
                             <th>Tipo de Usúario</th>
                             <th>Data Inicial</th>
                             <th>Data Final</th>
-                            <th>Observaçõe</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -117,7 +116,6 @@ export default function UsuariosLista() {
                                 <td>{item.tipoUser}</td>
                                 <td>{item.dataInicial}</td>
                                 <td>{item.dataFinal}</td>
-                                <td>{item.observacoes}</td>
                             </tr>
                          ))}
 

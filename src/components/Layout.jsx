@@ -5,6 +5,12 @@ import Header from "./Header";
 import Logbar from "./Logbar";
 
 export default function Layout() {
+    const [logs, setLogs] = useState("");
+
+    const addLog = (mensagem) =>
+        setLogs((prev) => [`${new Date().toLocaleDateString()} - ${mensagem}`, ...prev])
+
+
     return (
         <div className="d-flex vh-100">
             <Sidebar />
