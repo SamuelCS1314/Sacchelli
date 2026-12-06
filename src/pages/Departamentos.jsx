@@ -4,16 +4,16 @@ import "./style/Campos.css"
 
 export default function Departamentos() {
     return (
-        <>
-            <div className="d-flex align-items-center justify-content-between mb-3">
-                <h2 className="m-0">Departamentos</h2>
+            <div className="d-flex flex-column h-100">
+                <h2 className="m-0"> Departamentos </h2>
+
+                <div className="flex-grow-1 d-flex flex-column" style={{ minHeight: 0}}>
+                    <Outlet />
+                </div>
+
+                <footer className="bg-white border-top p-3 mt-3 d-flex gap-2">
+                    <Button as={NavLink} to="adicionar" variant="success"> Adicionar </Button>
+                </footer>
             </div>
-
-            <Outlet />
-
-            <footer className="d-flex gap-2 mt-5">
-                <Button as={NavLink} to="adicionar" variant="success">Adicionar</Button>
-            </footer>
-        </>
     )
 }
