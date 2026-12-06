@@ -2,9 +2,15 @@ import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
-import Logbar from "./Logbar";
+import LogBar from "./LogBar";
 
 export default function Layout() {
+    const [logs, setLogs] = useState("");
+
+    const addLog = (mensagem) =>
+        setLogs((prev) => [`${new Date().toLocaleDateString()} - ${mensagem}`, ...prev])
+
+
     return (
         <div className="d-flex vh-100">
             <Sidebar />
@@ -17,7 +23,7 @@ export default function Layout() {
                         <Outlet />
                     </main>
 
-                    <Logbar />
+                    <LogBar />
                 </div>
             </div>
         </div>
