@@ -30,7 +30,7 @@ export default function UsuariosLista() {
     const vazias = Math.max(0, LINHAS_MINIMAS - dados.length)
     
     return(
-        <Table strped hover responsive>
+        <Table striped hover responsive>
             <thead>
                 <tr>
                     <th>Nome</th>
@@ -57,9 +57,9 @@ export default function UsuariosLista() {
                         <td>{item.dataFinal}</td>
                         <td>{item.obervacoes}</td>
                     </tr>
-                })}
+                 })}
 
-                {/* Linha em branco quaadno não háa informação */}
+                {/* Linha em branco quadno não há informação */}
                 
                 {Array.from({ length: vazias }).map((_, i) => (
                     <tr key={`vazia-${i}`}>
