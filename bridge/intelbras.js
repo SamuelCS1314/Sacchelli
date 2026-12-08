@@ -1,6 +1,18 @@
 // Cliente da API local Intelbras (HTTP/CGI + Digest Auth).
 // Endpoints conforme https://portal-integracao.intelbras.com.br
-import DigestFetch from 'digest-fetch'
+//
+// As chamadas são feitas pelo programa "curl" (já incluso no Windows 10/11, Linux e macOS).
+// Motivo: a controladora CT 3000 recusa (HTTP 400) os POSTs montados pelo fetch do Node,
+// mas aceita os do curl. Testado na prática com a catraca real.
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { writeFile, unlink } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { randomUUID } from 'node:crypto'
+
+const exec = promisify(execFile)
+const CURL = process.platform === 'win32' ? 'curl.exe' : 'curl'
 
 // Formato exigido pelo aparelho: "2019-01-02 00:00:00"
 export const fmtData = (d) =>
@@ -16,19 +28,37 @@ const em_lotes = (arr, n = 10) => {
 export class IntelbrasDevice {
   constructor({ ip, porta = 80, usuario, senha }) {
     this.base = `http://${ip}:${porta}`
-    this.client = new DigestFetch(usuario, senha)
+    this.credencial = `${usuario}:${senha}`
   }
 
   async _req(path, json) {
-    const res = await this.client.fetch(this.base + path, {
-      method: json ? 'POST' : 'GET',
-      headers: json ? { 'Content-Type': 'application/json' } : undefined,
-      body: json ? JSON.stringify(json) : undefined,
-      signal: AbortSignal.timeout(15_000),
-    })
-    const text = (await res.text()).trim()
-    if (!res.ok) throw new Error(`HTTP ${res.status} em ${path.split('?')[0]}: ${text}`)
-    return text
+    // -g: aceita [ ] na URL | -sS: silencioso, mas mostra erros | -w: devolve o código HTTP no fim
+    const args = ['-sS', '-g', '--max-time', '15', '--digest', '-u', this.credencial, '-w', '\n%{http_code}']
+    let arquivo = null
+    if (json) {
+      // O corpo vai por arquivo temporário (igual ao teste que funcionou: -d @arquivo)
+      arquivo = join(tmpdir(), `intelbras-${randomUUID()}.json`)
+      await writeFile(arquivo, JSON.stringify(json))
+      args.push('-X', 'POST', '-H', 'Content-Type: application/json', '-d', `@${arquivo}`)
+    }
+    args.push(this.base + path)
+
+    try {
+      const { stdout } = await exec(CURL, args, { maxBuffer: 10 * 1024 * 1024 })
+      const i = stdout.lastIndexOf('\n')
+      const text = stdout.slice(0, i).trim()
+      const status = Number(stdout.slice(i + 1))
+      if (status < 200 || status >= 300) {
+        throw new Error(`HTTP ${status} em ${path.split('?')[0]}: ${text}`)
+      }
+      return text
+    } catch (e) {
+      if (e.code === 'ENOENT') throw new Error('Programa "curl" não encontrado no computador')
+      if (e.stderr) throw new Error(`Falha de conexão com o aparelho: ${String(e.stderr).trim()}`)
+      throw e
+    } finally {
+      if (arquivo) await unlink(arquivo).catch(() => {})
+    }
   }
 
   // Sucesso = HTTP 200 e corpo "OK"

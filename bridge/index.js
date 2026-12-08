@@ -53,7 +53,7 @@ async function upsertPessoa(job, dev) {
     UserName: p.nome,
     UserType: p.tipo === 'visitante' ? 2 : 0, // 0 comum, 2 visitante
     ...(p.tipo === 'visitante' ? { UseTime: p.limite_acessos ?? 2 } : {}),
-    Doors: [0],
+    Doors: [0, 1, 2, 3],
     TimeSections: [255],
     ValidFrom: fmtData(p.valido_de),
     ValidTo: fmtData(p.valido_ate),
@@ -62,7 +62,8 @@ async function upsertPessoa(job, dev) {
   // Não sabemos se o aparelho recusa insert duplicado: tenta inserir, senão atualiza.
   try {
     await dev.insertUsers([user])
-  } catch {
+  } catch (e) {
+    console.log(`[fila] insert do usuário ${user.UserID} falhou (${e.message}); tentando atualizar`)
     await dev.updateUsers([user])
   }
 
