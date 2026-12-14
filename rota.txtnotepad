@@ -1,0 +1,1 @@
+table.OpenDoorRoute[0].DoorList[0].Doors[0].ReaderID=1table.OpenDoorRoute[0].DoorList[1].Doors[0].ReaderID=2table.OpenDoorRoute[0].ResetTime=0table.OpenDoorRoute[0].TimeSections=255
