@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { Table, Form, InputGroup, Button, Row, Col } from "react-bootstrap";
+import { Table, Form, Button, Row, Col, Card } from "react-bootstrap";
+import { supabase } from "../../lib/supabase";
 
 const COLUNA = 4
 const LINHAS_MINIMAS = 1
 
-// Faz com que "joao" retorne "João"
 const normalizar = (texto) =>
     String(texto ?? "")
         .normalize("NFD")
-        .replace(/[\e0300-\u036f]/g, "")
-        .toLowerCase
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
 
 export default function DepartamentoLista() {
     const [dados, setDados] = useState([]);
@@ -19,13 +19,15 @@ export default function DepartamentoLista() {
     useEffect(() => {
         const carregar = async () => {
             try {
-                const resp = await fetch("/api/departamentos")
-                if(!resp.ok) throw new Erro(`Erro ${resp.status}`)
-                
-                const json = await resp.json()
-                setDados(ArrayBuffer.isArray(json) ? json : json.data ?? [])
+                const { data, error } = await supabase
+                    .from("departamentos")
+                    .select("*")
+                    .order("id", { ascending: false })
+
+                if (error) throw error
+                setDados(data ?? [])
             } catch (err) {
-                console.error("Erro no fetch:", err)
+                console.error("Erro ao carregar departamentos:", err)
             } finally {
                 setCarregando(false)
             }
@@ -33,23 +35,22 @@ export default function DepartamentoLista() {
         carregar()
     }, [])
 
-
-    //  Lista Filtrada: recalcula a cada render, sem estado próprio
     const termo = normalizar(busca)
     const filtrados = dados.filter((item) =>
         !termo ||
         [item.nome, item.responsavel, item.email]
+            .some((campo) => normalizar(campo).includes(termo))
     )
 
-    const vazias = Math.max(0, LINHAS_MINIMAS - dados.length)
+    const vazias = Math.max(0, LINHAS_MINIMAS - filtrados.length)
 
-    return(
+    return (
         <>
-           <Row className="mb-3 g-2 align-items-end">
+            <Row className="mb-3 g-2 align-items-end">
                 <Col md={6}>
                     <Form.Label className="small mb-1">Buscar</Form.Label>
-                    <Form.Control 
-                        placeholder="Buscar por nome, responsavel ou e-mail"
+                    <Form.Control
+                        placeholder="Buscar por nome, responsável ou e-mail"
                         value={busca}
                         onChange={(e) => setBusca(e.target.value)}
                     />
@@ -68,37 +69,37 @@ export default function DepartamentoLista() {
                         {filtrados.length} de {dados.length}
                     </small>
                 </Col>
-           </Row>
-           <Table striped hover responsive>
-               <thead>
-                   <tr>
-                       <th>Nome</th>
-                       <th>Responsavel</th>
-                       <th>E-mail</th>
-                       <th>Observações</th>
-                   </tr>
-               </thead>
-               <tbody>
-                   {dados.map((item) => {
-                       <tr key={item.id}>
-                           <td>{item.nome}</td>
-                           <td>{item.responsavel}</td>
-                           <td>{item.email}</td>
-                           <td>{item.observacoes}</td>
-                       </tr>
-                   })}
+            </Row>
+            <Card>
+                <Table striped hover responsive>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Responsável</th>
+                            <th>E-mail</th>
+                            <th>Observações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {filtrados.map((item) => (
+                            <tr key={item.id}>
+                                <td>{item.nome}</td>
+                                <td>{item.responsavel}</td>
+                                <td>{item.email}</td>
+                                <td>{item.observacoes}</td>
+                            </tr>
+                        ))}
 
-                   {/* Linha em branco quando não há informações */}
-
-                   {Array.from({length: vazias }).map((_, i) => (
-                       <tr key={`vazia-${i}`}>
-                           {Array.from({length: COLUNA }).map((_, j) => (
-                               <td key={j}>&nbsp;</td>
-                           ))}
-                       </tr>
-                   ))}
-               </tbody>            
-           </Table>
+                        {Array.from({ length: vazias }).map((_, i) => (
+                            <tr key={`vazia-${i}`}>
+                                {Array.from({ length: COLUNA }).map((_, j) => (
+                                    <td key={j}>&nbsp;</td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </Table>
+            </Card>
         </>
     )
 }

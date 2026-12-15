@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import Usuarios from "./pages/Usuarios";
-import UsuariosForm from "./pages/usuarios/UsuariosForm"
-import UsuariosLista from "./pages/usuarios/UsuariosLista"
+import UsuariosForm from "./pages/usuarios/UsuariosForm";
+import UsuariosLista from "./pages/usuarios/UsuariosLista";
 import Departamentos from "./pages/Departamentos";
 import DepartamentoLista from "./pages/departamentos/DepartamentoLista";
 import DepartamentoForm from "./pages/departamentos/DepartamentoForms";
@@ -10,6 +10,7 @@ import Dispositivos from "./pages/Dispositivos";
 import DispositivosLista from "./pages/dispositivos/DispositivosLista";
 import DispositivosForm from "./pages/dispositivos/DispositivosForm";
 import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { useState } from "react";
@@ -29,13 +30,13 @@ export default function App() {
 
                             {/* Usuários */}
                             <Route path="usuarios" element={<Usuarios />}>
-                                <Route index element={<UsuariosLista  />} />
+                                <Route index element={<UsuariosLista />} />
                                 <Route path="adicionar" element={<UsuariosForm />} />
                             </Route>
 
                             {/* Departamentos */}
                             <Route path="departamentos" element={<Departamentos />}>
-                                <Route index element={<DepartamentoLista /> } />
+                                <Route index element={<DepartamentoLista />} />
                                 <Route path="adicionar" element={<DepartamentoForm />} />
                             </Route>
 
@@ -45,6 +46,8 @@ export default function App() {
                                 <Route path="adicionar" element={<DispositivosForm />} />
                             </Route>
 
+                            {/* Dashboard */}
+                            <Route path="dashboard" element={<Dashboard />} />
                         </Route>
                     </Route>
 
